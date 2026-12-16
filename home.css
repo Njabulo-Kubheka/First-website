@@ -1,0 +1,1161 @@
+/*
+   home.css
+   Home page overrides. Link it in index.html AFTER ST.css.
+   Other pages (gallery.html, genres.html) do not load this file, so they stay as they are.
+*/
+
+/* ---------- Black background with gold smoke ---------- */
+
+html {
+    background: #000;
+}
+
+body {
+    background: transparent;
+    animation: none;
+}
+
+/* Fallback only (used when the live smoke cannot run): two slow drifting gold glows behind the page */
+html.no-webgl body::before,
+html.no-webgl body::after {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+}
+
+html.no-webgl body::before {
+    background:
+        radial-gradient(ellipse 38% 28% at 18% 30%, rgba(212, 175, 55, 0.20), transparent 70%),
+        radial-gradient(ellipse 30% 24% at 72% 18%, rgba(255, 204, 92, 0.14), transparent 70%),
+        radial-gradient(ellipse 42% 30% at 58% 82%, rgba(212, 175, 55, 0.16), transparent 70%);
+    animation: smokeOne 32s ease-in-out infinite alternate;
+}
+
+html.no-webgl body::after {
+    background:
+        radial-gradient(ellipse 34% 26% at 80% 60%, rgba(212, 175, 55, 0.15), transparent 70%),
+        radial-gradient(ellipse 40% 28% at 25% 75%, rgba(255, 204, 92, 0.12), transparent 70%),
+        radial-gradient(ellipse 28% 22% at 45% 12%, rgba(212, 175, 55, 0.14), transparent 70%);
+    animation: smokeTwo 44s ease-in-out infinite alternate;
+}
+
+@keyframes smokeOne {
+    0%   { transform: translate3d(-4%, 3%, 0) scale(1); }
+    50%  { transform: translate3d(5%, -3%, 0) scale(1.15); }
+    100% { transform: translate3d(-2%, -6%, 0) scale(1.05); }
+}
+
+@keyframes smokeTwo {
+    0%   { transform: translate3d(5%, -2%, 0) scale(1.1); }
+    50%  { transform: translate3d(-5%, 4%, 0) scale(1); }
+    100% { transform: translate3d(3%, 6%, 0) scale(1.2); }
+}
+
+/* Live animated smoke (drawn by smoke.js) */
+#smoke-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fallback only: if the browser cannot run the live smoke, use slow moving smoke images instead */
+html.no-webgl::before,
+html.no-webgl::after {
+    content: "";
+    position: fixed;
+    inset: -12%;
+    z-index: -1;
+    pointer-events: none;
+    background: url('Hero_smoke_wide.jpg') center / cover no-repeat;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+html.no-webgl::before {
+    opacity: 0.30;
+    animation: smokeFlowA 55s ease-in-out infinite alternate;
+}
+
+html.no-webgl::after {
+    opacity: 0.24;
+    animation: smokeFlowB 75s ease-in-out infinite alternate;
+}
+
+@keyframes smokeFlowA {
+    0%   { transform: translate3d(-6%, 2%, 0) scale(1.05) rotate(0deg); }
+    50%  { transform: translate3d(2%, -4%, 0) scale(1.2) rotate(3deg); }
+    100% { transform: translate3d(6%, 3%, 0) scale(1.1) rotate(-2deg); }
+}
+
+@keyframes smokeFlowB {
+    0%   { transform: scaleX(-1) translate3d(5%, -3%, 0) scale(1.25) rotate(180deg); }
+    50%  { transform: scaleX(-1) translate3d(-3%, 4%, 0) scale(1.1) rotate(176deg); }
+    100% { transform: scaleX(-1) translate3d(-6%, -2%, 0) scale(1.2) rotate(184deg); }
+}
+
+/* On phones use the portrait smoke image so the smoke is not hidden behind the dark centre */
+@media (max-width: 700px) {
+    html.no-webgl::before,
+    html.no-webgl::after {
+        background-image: url('Genre\ block\ background.jpeg');
+    }
+}
+
+/* Remove the old moving gradient blocks inside every section */
+section::before {
+    display: none;
+}
+
+/* ---------- Navigation: teal blue ---------- */
+
+header {
+    background-color: rgba(0, 124, 137, 0.95);
+}
+
+nav ul li a.nav-link::after {
+    background-color: #fff;
+}
+
+/* ---------- Hero: black logo ---------- */
+
+/* Wide smoke background fills the whole screen. The full logo sits on top of it, uncropped. */
+.hero {
+    background-image: url('Hero_smoke_wide.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #000;
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 1rem 2.5rem;
+    overflow: hidden;
+}
+
+/* The full portrait logo, centered, with its edges faded into the smoke */
+.hero::before {
+    content: "";
+    display: block;
+    position: relative;
+    width: auto;
+    height: 58vh;
+    aspect-ratio: 2 / 3;
+    max-width: 100%;
+    flex: 0 0 auto;
+    background: url('Logo\ Background\ image.jpeg') center / contain no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+    mask-composite: intersect;
+    opacity: 1;
+    transform: none;
+    animation: none;
+    pointer-events: none;
+    inset: auto;
+}
+
+/* The welcome message sits centered under the logo, not on top of it */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+    padding: 0;
+    background: transparent;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.2rem;
+    margin: 0 0 0.5rem;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    margin: 0 0 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ---------- Notice board ---------- */
+
+#notice {
+    background: transparent;
+}
+
+.notice-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 22px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    text-align: left;
+}
+
+/* The poster is portrait (1054 by 1492), so cap the width and let the height follow */
+.notice-image {
+    flex: 0 1 380px;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0;
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    border-radius: 14px;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+}
+
+.notice-info {
+    flex: 1 1 320px;
+    max-width: 480px;
+}
+
+.notice-eyebrow {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid #d4af37;
+    border-radius: 999px;
+    color: #d4af37;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.notice-info h2 {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.notice-items {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #e6e6e6;
+    line-height: 1.5;
+}
+
+.notice-item strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: #fff;
+}
+
+.offer-countdown {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.65rem;
+    border-radius: 999px;
+    background: #d4af37;
+    color: #1a1400;
+    font-size: 0.8rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.offer-countdown:empty {
+    display: none;
+}
+
+.notice-contact {
+    margin: 0 0 1.5rem;
+    line-height: 1.8;
+}
+
+.notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.notice-actions .cta-button,
+.notice-actions .outline-button {
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .notice-panel {
+        padding: 1.5rem;
+    }
+
+    .notice-info h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ---------- Genre cards: smoky black ---------- */
+
+.genre-item {
+    position: relative;
+    width: 320px;
+    padding: 1.5rem;
+    text-align: left;
+    color: #f1f1f1;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    background-color: #000;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7)),
+        url('Genre\ block\ background.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.genre-item:hover {
+    transform: none;
+    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.35);
+}
+
+.genre-item h3 {
+    color: #d4af37;
+    margin: 0 0 0.75rem;
+}
+
+.genre-item p {
+    color: #e6e6e6;
+}
+
+.genre-desc {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+}
+
+.genre-details {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.genre-details strong {
+    color: #00ced1;
+}
+
+/* ---------- Gallery: automatic scrolling (new class names, so gallery.html is unaffected) ---------- */
+
+.gallery-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.gallery-carousel {
+    position: relative;
+    max-width: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide-item {
+    flex: 0 0 33.3333%;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    cursor: pointer;
+}
+
+.slide-card {
+    padding: 0.6rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.slide-item:hover .slide-card {
+    transform: translateY(-4px);
+    border-color: #d4af37;
+    box-shadow: 0 14px 44px rgba(212, 175, 55, 0.22);
+}
+
+.slide-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.slide-item img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.6s ease;
+}
+
+.slide-item img:hover {
+    box-shadow: none;
+}
+
+.slide-item:hover img {
+    transform: scale(1.05);
+}
+
+.slide-zoom {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #d4af37;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.slide-zoom svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.slide-item:hover .slide-zoom {
+    opacity: 1;
+    transform: none;
+}
+
+@media (hover: none) {
+    .slide-zoom {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    margin-top: -23px;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #d4af37;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gallery-prev {
+    left: -23px;
+}
+
+.gallery-next {
+    right: -23px;
+}
+
+.gallery-arrow:hover {
+    background: #d4af37;
+    color: #00131a;
+}
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.gallery-wrap.no-scroll .gallery-arrow,
+.gallery-wrap.no-scroll .gallery-dots {
+    display: none;
+}
+
+@media (max-width: 1180px) {
+    .gallery-prev {
+        left: 0.5rem;
+    }
+
+    .gallery-next {
+        right: 0.5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .slide-item {
+        flex-basis: 50%;
+    }
+}
+
+@media (max-width: 600px) {
+    .slide-item {
+        flex-basis: 100%;
+    }
+
+    .slide-item img {
+        height: 360px;
+    }
+
+    .genre-item {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* ---------- Show More buttons (genres and gallery) ---------- */
+
+.show-more-button {
+    padding: 0.8rem 1.8rem;
+    border: 1px solid #d4af37;
+    border-radius: 999px;
+    background: transparent;
+    backdrop-filter: none;
+    color: #d4af37;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.show-more-button:hover {
+    background-color: #d4af37;
+    backdrop-filter: none;
+    color: #00131a;
+}
+
+/* ---------- Photo popup (lightbox) ---------- */
+
+.modal-content img {
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    border-radius: 12px;
+}
+
+.modal .close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    background: rgba(0, 0, 0, 0.6);
+    color: #d4af37;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.modal .close:hover,
+.modal .close:focus {
+    background: #d4af37;
+    color: #00131a;
+}
+
+.modal .prev,
+.modal .next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin-top: -24px;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    background: rgba(0, 0, 0, 0.6);
+    color: #d4af37;
+}
+
+.modal .prev:hover,
+.modal .next:hover {
+    background: #d4af37;
+    color: #00131a;
+}
+
+/* ---------- Section headings and intro lines (Reviews and Contact) ---------- */
+
+#about h2,
+#gallery h2,
+#genres h2,
+#teachers h2,
+#reviews h2,
+#contact h2 {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.7rem;
+    font-size: 2rem;
+}
+
+#about h2::after,
+#gallery h2::after,
+#genres h2::after,
+#teachers h2::after,
+#reviews h2::after,
+#contact h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    margin-left: -32px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #00ced1, #d4af37);
+}
+
+.section-intro {
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+/* ---------- Reviews ---------- */
+
+.reviews-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.reviews-container {
+    overflow: hidden;
+    padding: 0.5rem 0;
+}
+
+/* Each slide is just a wrapper now. The card inside carries the design. */
+.review {
+    margin: 0;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.review-card {
+    position: relative;
+    margin: 0;
+    padding: 3.5rem 2.5rem 2rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    color: #f1f1f1;
+    text-align: center;
+}
+
+.review-quote-mark {
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    margin-left: -1.2rem;
+    width: 2.4rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: #d4af37;
+}
+
+.review-card blockquote {
+    margin: 0 0 1.75rem;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: #fff;
+}
+
+.review-card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.review-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00ced1, #007c89);
+    color: #00181a;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.review-name {
+    color: #d4af37;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.review-dots,
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.review-dot,
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.review-dot.active,
+.gallery-dot.active {
+    width: 28px;
+    background: #d4af37;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-layout {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.contact-details,
+.contact-form {
+    flex: 1 1 320px;
+    box-sizing: border-box;
+    padding: 2rem;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.contact-details h3,
+.contact-form h3 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+    color: #d4af37;
+}
+
+.contact-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #e6e6e6;
+    line-height: 1.5;
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid rgba(0, 206, 209, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 206, 209, 0.15);
+    color: #00ced1;
+}
+
+.contact-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.contact-list strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 0.15rem;
+}
+
+.contact-list a {
+    color: #00ced1;
+    text-decoration: none;
+}
+
+.contact-list a:hover {
+    text-decoration: underline;
+}
+
+.whatsapp-button,
+.outline-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #00ced1;
+    border-radius: 999px;
+    color: #00ced1;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.whatsapp-button:hover,
+.outline-button:hover {
+    background-color: #00ced1;
+    color: #00203f;
+}
+
+/* The form (overrides the old white form in ST.css) */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    z-index: auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-label {
+    margin: 0.9rem 0 0.4rem;
+    color: #e6e6e6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.form-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.form-input:focus {
+    border-color: #00ced1;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 206, 209, 0.25);
+    outline: none;
+}
+
+select.form-input option {
+    color: #000;
+    background: #fff;
+}
+
+textarea.form-input {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.95rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #00ced1, #d4af37);
+    color: #00131a;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-button:hover {
+    background: linear-gradient(90deg, #00ced1, #d4af37);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 206, 209, 0.35);
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .review-card {
+        padding: 3.5rem 1.25rem 1.5rem;
+    }
+
+    .review-card blockquote {
+        font-size: 1.15rem;
+    }
+
+    .contact-details,
+    .contact-form {
+        padding: 1.5rem;
+    }
+}
+
+/* ---------- About Us (Playfair Display for headings and quotes, Lato for text) ---------- */
+
+#about h2 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+#about .section-intro {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+.about-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+    font-family: 'Lato', Arial, sans-serif;
+}
+
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.about-fact,
+.about-card,
+.about-quote,
+.about-closing {
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.about-fact {
+    padding: 1.25rem 1rem;
+}
+
+.about-fact strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    color: #d4af37;
+}
+
+.about-fact span {
+    color: #cfcfcf;
+    font-size: 0.95rem;
+}
+
+.about-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-card {
+    flex: 1 1 440px;
+    box-sizing: border-box;
+    padding: 2rem;
+}
+
+.about-card p {
+    margin: 0 0 1.1rem;
+    color: #e6e6e6;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+
+.about-card .about-lead {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.about-side {
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about-quote {
+    margin: 0;
+    padding: 1.75rem;
+    border-left: 4px solid #d4af37;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: #fff;
+}
+
+.about-highlight {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #00ced1, #d4af37);
+    color: #00131a;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.about-closing {
+    padding: 2rem;
+    text-align: center;
+}
+
+.about-closing p {
+    margin: 0;
+    color: #e6e6e6;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.about-closing .about-pullquote {
+    margin: 1rem 0 0.25rem;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    color: #d4af37;
+}
+
+.about-closing cite {
+    display: block;
+    margin-bottom: 1rem;
+    color: #cfcfcf;
+}
+
+@media (max-width: 700px) {
+    .about-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card,
+    .about-closing {
+        padding: 1.5rem;
+    }
+
+    .about-closing .about-pullquote {
+        font-size: 1.4rem;
+    }
+}
+
+/* ---------- Keyboard focus and reduced motion ---------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.no-webgl body::before,
+    html.no-webgl body::after,
+    html.no-webgl::before,
+    html.no-webgl::after {
+        animation: none;
+    }
+
+    .gallery-track {
+        transition: none;
+    }
+}

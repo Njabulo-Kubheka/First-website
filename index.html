@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Studio 7 dance company">
+    <meta name="keywords" content="Studio 7 , dance studio, sunward park, Studio 7 sunward park, Dance studio near me, dance studio in boksburg, dance studio in johannesburg">
+    <meta name="author" content="Genezis Media">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio 7 Dance Company</title>
+    <!-- Fonts for the About Us section (Playfair Display for headings and quotes, Lato for text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ST.css">
+    <!-- home.css must load AFTER ST.css. It only affects this page. -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- Live animated smoke background, drawn by smoke.js -->
+    <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="genres.html" class="nav-link">Genres</a></li>
+                <li><a href="#contact" class="nav-link">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- The hero image (black logo) is set in home.css: hero_black_logo.jpg -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="animate-fade-in">Welcome to Studio 7 Dance Company</h1>
+            <p class="animate-slide-up">Unlock your potential and join us on the dance floor!</p>
+            <a href="#contact" class="cta-button animate-pulse">Join Now</a>
+        </div>
+    </section>
+
+    <!--
+        NOTICE BOARD
+        Upload notice_2027.jpeg to the site folder.
+        The 10% off line hides itself automatically after the date in data-end (31 December 2026),
+        and shows a "days left" badge until then. Change data-end when there is a new offer.
+    -->
+    <section id="notice">
+        <div class="notice-panel animate-fade-in">
+            <img src="notice_2027.jpeg" width="1054" height="1492" alt="Registration is now open for 2027. Limited time 10% off for registration until the end of December 2026." class="notice-image">
+            <div class="notice-info">
+                <span class="notice-eyebrow">Notice Board</span>
+                <h2>Registration is open for 2027</h2>
+                <ul class="notice-items">
+                    <li class="notice-item" data-end="2026-12-31T23:59:59">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9A2 2 0 0011 2H4a2 2 0 00-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg></span>
+                        <div>
+                            <strong>10% off registration <span class="offer-countdown"></span></strong>
+                            Limited time, until the end of December 2026.
+                        </div>
+                    </li>
+                    <li class="notice-item">
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 002 2h14c1.1 0 2-.9 2-2V5a2 2 0 00-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></span>
+                        <div>
+                            <strong>Open and trial classes</strong>
+                            Run until the end of January.
+                        </div>
+                    </li>
+                </ul>
+                <p class="notice-contact">
+                    <a href="tel:+27839511252" class="notice-link">Wilma: 083 951 1252</a><br>
+                    <a href="mailto:studio7d2p@gmail.com" class="notice-link">studio7d2p@gmail.com</a>
+                </p>
+                <div class="notice-actions">
+                    <a href="#contact" class="cta-button">Register now</a>
+                    <a href="tel:+27839511252" class="outline-button">Call Wilma</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="animate-slide-left">About Us</h2>
+        <p class="section-intro">Where passion meets precision</p>
+        <div class="about-wrap">
+
+            <div class="about-facts animate-fade-in">
+                <div class="about-fact"><strong>2001</strong><span>Studio established</span></div>
+                <div class="about-fact"><strong>2016</strong><span>International training in New Zealand</span></div>
+                <div class="about-fact"><strong>Sunward Park</strong><span>Boksburg</span></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card animate-slide-left">
+                    <p class="about-lead">Welcome to Studio 7 Dance Company, where passion meets precision. We're more than just a dance studio; we're a community dedicated to nurturing creativity, fostering growth, and inspiring excellence through the art of dance.</p>
+                    <p>The studio established in 2001 and for 24 years it is a great privilege and blessing to teach dancing at my own dance studio. This is my passion, and I enjoy every moment to teach, choreograph and to do it to the best of my ability.</p>
+                    <p>In 2016 me and my daughter, Jané had the privilege to be part of a two-week international training sessions in New Zealand for contemporary, lyrical, jazz, hip hop, and lyrical hip hop.</p>
+                </div>
+                <div class="about-side animate-slide-right">
+                    <blockquote class="about-quote">In its simplistic form, dance is the repeating of certain physical movements on a set rhythm to give flight to any dancer’s feelings and emotions or to convey these feelings to other people or dancers.</blockquote>
+                    <p class="about-highlight">At STUDIO7 Dance Company, every dancer is important and where your passion for dance will be elevated to new heights, never imagined because the foundation we set will be as solid as your LOVE for dance!</p>
+                </div>
+            </div>
+
+            <div class="about-closing animate-fade-in">
+                <p>We strive to develop and live out our God given talents…</p>
+                <blockquote class="about-pullquote">“DANCERS ARE THE ATHLETES OF GOD”</blockquote>
+                <cite>Albert Einstein</cite>
+                <p>It is my greatest wish that every dancer and parent/s will enjoy their dance experience time with us.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!--
+        GENRES
+        Replace every [AGE GROUP], [DAY AND TIME] and [FEE] with the details from the 2027 year doc.
+        All cards use the smoky background image Genre_block_background.jpeg (set in home.css).
+        To add another genre (for example Lyrical or Jazz), copy one card and change the text.
+    -->
+    <section id="genres">
+        <h2 class="animate-slide-right">Dance Genres</h2>
+        <div class="genres-container">
+
+            <div class="genre-item animate-zoom">
+                <h3>Beginner Ballet (Petite)</h3>
+                <p class="genre-desc">A gentle first step into ballet for our youngest dancers. Little ones build balance, rhythm and confidence through music and play.</p>
+                <ul class="genre-details">
+                    <li><strong>Age group:</strong> 4-8 Years</li>
+                    <li><strong>Timetable:</strong> Fridays 16:00-16:30</li>
+                    <li><strong>Fees:</strong> R340 - R670 P/Month</li>
+                </ul>
+            </div>*
+
+            <div class="genre-item animate-zoom">
+                <h3>Hip Hop</h3>
+                <p class="genre-desc">Express yourself with energy and rhythm in our hip hop classes. Learn the latest moves and improve your coordination and style.</p>
+                <ul class="genre-details">
+                    <li><strong>Age group:</strong> All Allowed</li>
+                    <li><strong>Timetable:</strong> Thursdays 17:00-20:00</li>
+                    <li><strong>Fees:</strong> Enquire</li>
+                </ul>
+            </div>
+
+            <div class="genre-item animate-zoom">
+                <h3>Contemporary</h3>
+                <p class="genre-desc">Explore the freedom and creativity of contemporary dance. Our classes blend various dance styles to create unique and expressive movements.</p>
+                <ul class="genre-details">
+                    <li><strong>Age group:</strong> All Allowed</li>
+                    <li><strong>Timetable:</strong> Wedsnesdays 18:00-19:45</li>
+                    <li><strong>Fees:</strong> Enquire</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="show-more-container">
+            <a href="genres.html" class="show-more-button">Show More</a>
+        </div>
+    </section>
+
+    <!--
+        GALLERY (automatic scrolling, like the reviews)
+        It shows 3 photos at a time on desktop, 2 on tablet and 1 on phones, and moves every 3 seconds.
+        It needs more than 3 photos to scroll on desktop.
+        G4, G5 and G6 are placeholders: change them to real file names from your gallery folder.
+        Every photo here also needs a matching slide in the popup (myModal) below, in the same order.
+    -->
+    <section id="gallery">
+        <h2 class="animate-slide-right">Gallery</h2>
+        <div class="gallery-carousel animate-fade-in">
+            <div class="gallery-track">
+                <div class="slide-item" onclick="openModal();currentSlide(1)">
+                    <img src="gallery/G1.jpeg" alt="Studio 7 dancer reaching upward in a studio portrait" loading="lazy">
+                </div>
+                <div class="slide-item" onclick="openModal();currentSlide(2)">
+                    <img src="gallery/G2.jpeg" alt="Two Studio 7 dancers in a studio portrait, one with a leg extended" loading="lazy">
+                </div>
+                <div class="slide-item" onclick="openModal();currentSlide(3)">
+                    <img src="gallery/G3.jpeg" alt="Two Studio 7 dancers posing together, one kneeling" loading="lazy">
+                </div>
+                <div class="slide-item" onclick="openModal();currentSlide(4)">
+                    <img src="gallery/G4.jpg" alt="Studio 7 dancers" loading="lazy">
+                </div>
+                <div class="slide-item" onclick="openModal();currentSlide(5)">
+                    <img src="gallery/G5.jpg" alt="Studio 7 dancers" loading="lazy">
+                </div>
+                <div class="slide-item" onclick="openModal();currentSlide(6)">
+                    <img src="gallery/G6.jpg" alt="Studio 7 dancers" loading="lazy">
+                </div>
+            </div>
+        </div>
+        <div class="show-more-container">
+            <a href="gallery.html" class="show-more-button">Show More</a>
+        </div>
+
+        <div id="myModal" class="modal" style="display: none;">
+            <span class="close animate-fade-in" onclick="closeModal()">&times;</span>
+            <div class="modal-content">
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G1.jpeg" alt="Studio 7 dancer reaching upward in a studio portrait" style="width:100%">
+                </div>
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G2.jpeg" alt="Two Studio 7 dancers in a studio portrait, one with a leg extended" style="width:100%">
+                </div>
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G3.jpeg" alt="Two Studio 7 dancers posing together, one kneeling" style="width:100%">
+                </div>
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G4.jpeg" alt="Studio 7 dancers" style="width:100%">
+                </div>
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G5.jpeg" alt="Studio 7 dancers" style="width:100%">
+                </div>
+                <div class="mySlides animate-fade-in">
+                    <img src="gallery/G6.jpeg" alt="Studio 7 dancers" style="width:100%">
+                </div>
+                <a class="prev animate-fade-in" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next animate-fade-in" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!--
+        REVIEWS
+        These are still the placeholder reviews. Replace the text, name and initials with real ones.
+        To add a review: copy one <div class="review"> block and add one more <button class="review-dot"> below.
+    -->
+    <section id="reviews">
+        <h2 class="animate-slide-left">Reviews</h2>
+        <p class="section-intro">Kind words from our Studio 7 family</p>
+        <div class="reviews-wrap animate-fade-in">
+            <div class="reviews-container">
+                <div class="review">
+                    <figure class="review-card">
+                        <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+                        <blockquote>Amazing classes and teachers! Highly recommend.</blockquote>
+                        <figcaption>
+                            <span class="review-avatar" aria-hidden="true">JD</span>
+                            <span class="review-name">Jane D.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="review">
+                    <figure class="review-card">
+                        <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+                        <blockquote>Studio 7 has changed my life. I love dancing here!</blockquote>
+                        <figcaption>
+                            <span class="review-avatar" aria-hidden="true">JS</span>
+                            <span class="review-name">John S.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="review">
+                    <figure class="review-card">
+                        <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
+                        <blockquote>The best dance studio in town! Great atmosphere and wonderful instructors.</blockquote>
+                        <figcaption>
+                            <span class="review-avatar" aria-hidden="true">ER</span>
+                            <span class="review-name">Emily R.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="review-dots">
+                <button type="button" class="review-dot active" onclick="showReview(0)" aria-label="Show review 1"></button>
+                <button type="button" class="review-dot" onclick="showReview(1)" aria-label="Show review 2"></button>
+                <button type="button" class="review-dot" onclick="showReview(2)" aria-label="Show review 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luandi and Maryna have been removed -->
+    <section id="teachers">
+        <h2 class="animate-slide-right">Meet the Teachers</h2>
+        <div class="teachers-container">
+            <div class="teacher-item animate-slide-up">
+                <img src="Wilma1.jpeg" alt="Wilma Niekerk, owner and choreographer">
+               <!-- <p>Wilma Niekerk - Owner, Junior and Senior Choreographer</p> -->
+            </div>
+            <div class="teacher-item animate-slide-up">
+                <img src="Jane2.jpeg" alt="Jané van Niekerk, choreographer">
+               <!-- <p>Jané van Niekerk - Junior and Senior Choreographer</p> -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="animate-slide-left">Contact Us</h2>
+        <p class="section-intro">Questions about classes, fees or trial lessons? Send us a message and we will get back to you.</p>
+        <div class="contact-layout">
+
+            <div class="contact-details animate-slide-left">
+                <h3>Get in touch</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></span>
+                        <div><strong>Call Wilma</strong><a href="tel:+27839511252">083 951 1252</a></div>
+                    </li>
+                    <li>
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+                        <div><strong>Email</strong><a href="mailto:studio7d2p@gmail.com">studio7d2p@gmail.com</a></div>
+                    </li>
+                    <li>
+                        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg></span>
+                        <div><strong>Visit us</strong>35 Morkel Road, Sunward Park, Boksburg</div>
+                    </li>
+                </ul>
+                <!-- Check that 083 951 1252 is on WhatsApp. If not, delete this button. -->
+                <a href="https://wa.me/27839511252" class="whatsapp-button" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            </div>
+
+            <form class="contact-form animate-slide-right" action="https://api.web3forms.com/submit" method="POST">
+                <h3>Send us a message</h3>
+                <input type="hidden" name="access_key" value="b0c81748-7a22-4818-b956-6e345371ef69">
+                <input type="hidden" name="subject" value="New enquiry from the Studio 7 website">
+                <input type="hidden" name="from_name" value="Studio 7 Website">
+                <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" required class="form-input" placeholder="Your name">
+                    </div>
+                    <div class="form-field">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" required class="form-input" placeholder="you@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="phone" class="form-label">Phone (optional)</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="Your phone number">
+                    </div>
+                    <div class="form-field">
+                        <label for="interest" class="form-label">I am interested in</label>
+                        <select id="interest" name="interested_in" class="form-input">
+                            <option value="Not sure yet">Not sure yet</option>
+                            <option value="Beginner Ballet (Petite)">Beginner Ballet (Petite)</option>
+                            <option value="Ballet">Ballet</option>
+                            <option value="Hip Hop">Hip Hop</option>
+                            <option value="Contemporary">Contemporary</option>
+                            <option value="Showdance/Showstopper">Showdance/Showstopper</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" required class="form-input" placeholder="Tell us how we can help"></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Send message</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section animate-slide-up">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#about" class="animate-fade-in">About Us</a></li>
+                    <li><a href="#gallery" class="animate-fade-in">Gallery</a></li>
+                    <li><a href="#reviews" class="animate-fade-in">Reviews</a></li>
+                    <li><a href="#contact" class="animate-fade-in">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section animate-slide-up">
+                <h3>Contact Info</h3>
+                <p>Email: studio7d2p@gmail.com</p>
+                <p>Phone: +27 83 951 1252</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3577.957276398951!2d28.260417074414818!3d-26.263049977040385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9518488a9fdd81%3A0x9605bc28fbb4ecd4!2sStudio%207!5e0!3m2!1sen!2sza!4v1702132746720!5m2!1sen!2sza" width="400" height="300" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Studio 7 location map"></iframe>
+                <p>Address: 35 Morkel Road, Sunward Park, Boksburg, South Africa</p>
+            </div>
+            <div class="footer-section animate-slide-up">
+                <h3>Follow Us</h3>
+                <p class="animate-fade-in">Facebook | Instagram | Twitter</p>
+            </div>
+        </div>
+        <p class="animate-fade-in">&copy; 2023 Studio 7 Dance Company. All Rights Reserved.</p>
+        <p class="animate-fade-in">Created by: Genezis media</p>
+    </footer>
+
+    <script src="ST.js"></script>
+    <script src="smoke.js"></script>
+</body>
+</html>
