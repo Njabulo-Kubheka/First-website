@@ -1,0 +1,263 @@
+/*
+   shared.css
+   The look shared by genres.html and gallery.html, matching the home page:
+   black background with live smoke, teal navigation, gold accents.
+   Load it BEFORE genres.css or gallery.css.
+*/
+
+html {
+    background: #000;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #e6e6e6;
+    background: transparent;
+}
+
+/* ---------- Live smoke (drawn by smoke.js) ---------- */
+
+#smoke-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fallback if the browser cannot run the live smoke: still gold and teal glows */
+html.no-webgl body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 40% 30% at 20% 30%, rgba(212, 175, 55, 0.20), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 70%, rgba(0, 206, 209, 0.15), transparent 70%);
+}
+
+/* ---------- Navigation: teal blue ---------- */
+
+header {
+    position: fixed;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 1rem 0;
+    background-color: rgba(0, 124, 137, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+}
+
+nav ul li a.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+nav ul li a.nav-link:hover::after,
+nav ul li a.nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+@media (max-width: 600px) {
+    nav ul li {
+        margin: 0 0.45rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ---------- Page title ---------- */
+
+.page-hero {
+    padding: 7rem 1.5rem 1.5rem;
+    text-align: center;
+}
+
+.page-title {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.7rem;
+    font-size: 2.2rem;
+    color: #f1f1f1;
+}
+
+.page-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    margin-left: -32px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #00ced1, #d4af37);
+}
+
+.section-intro {
+    max-width: 560px;
+    margin: 0 auto;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .page-hero {
+        padding-top: 8rem;
+    }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #00ced1;
+    color: #00203f;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 206, 209, 0.35);
+}
+
+.btn-outline {
+    border: 1px solid #d4af37;
+    color: #d4af37;
+}
+
+.btn-outline:hover {
+    background-color: #d4af37;
+    color: #00131a;
+}
+
+/* ---------- Dark card (same look as the home page cards) ---------- */
+
+.dark-card {
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Call to action banner at the bottom of each page ---------- */
+
+.cta-banner {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.cta-banner h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+.cta-banner p {
+    margin: 0 auto 1.5rem;
+    max-width: 520px;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Footer (same as the home page) ---------- */
+
+footer {
+    background-color: rgba(0, 32, 63, 0.9);
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    margin: 1rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin: 0.5rem 0;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Keyboard focus ---------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 3px;
+}

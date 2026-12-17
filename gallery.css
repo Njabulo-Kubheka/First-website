@@ -1,0 +1,281 @@
+/*
+   gallery.css
+   Styles for gallery.html only. Needs shared.css loaded first.
+*/
+
+.gallery-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 0;
+}
+
+/* Masonry layout: photos keep their own shape, so portrait and landscape photos both look good */
+.gallery-grid {
+    column-count: 3;
+    column-gap: 1.25rem;
+}
+
+.gallery-item {
+    break-inside: avoid;
+    margin: 0 0 1.25rem;
+}
+
+/* Photos fade and rise into place as you scroll (only when JavaScript is running) */
+.js .gallery-item {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .gallery-item.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.gallery-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.6rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(0, 206, 209, 0.12), rgba(0, 0, 0, 0) 45%),
+        rgba(0, 0, 0, 0.68);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: #d4af37;
+    box-shadow: 0 14px 44px rgba(212, 175, 55, 0.22);
+}
+
+.gallery-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    transition: transform 0.6s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-zoom {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #d4af37;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-zoom svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.gallery-card:hover .gallery-zoom,
+.gallery-card:focus-visible .gallery-zoom {
+    opacity: 1;
+    transform: none;
+}
+
+@media (hover: none) {
+    .gallery-zoom {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 560px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+}
+
+/* ---------- Photo popup (lightbox) ---------- */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.92);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 900px;
+    margin: 0;
+}
+
+.mySlides {
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.mySlides img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    border-radius: 12px;
+}
+
+.modal .close,
+.modal .prev,
+.modal .next {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #d4af37;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.modal .close {
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.modal .prev,
+.modal .next {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    font-size: 1.1rem;
+}
+
+.modal .prev {
+    left: 20px;
+}
+
+.modal .next {
+    right: 20px;
+}
+
+.modal .close:hover,
+.modal .prev:hover,
+.modal .next:hover {
+    background: #d4af37;
+    color: #00131a;
+}
+
+.modal-counter {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #d4af37;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- Back to top button ---------- */
+
+.to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #d4af37;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(90deg);
+    transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.to-top:hover {
+    background: #d4af37;
+    color: #00131a;
+}
+
+@media (max-width: 600px) {
+    .modal .prev {
+        left: 8px;
+    }
+
+    .modal .next {
+        right: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .gallery-item {
+        transition: none;
+    }
+}

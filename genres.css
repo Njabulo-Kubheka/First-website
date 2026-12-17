@@ -1,0 +1,127 @@
+/*
+   genres.css
+   Styles for genres.html only. Needs shared.css loaded first.
+   Uses the image Genre_block_background.jpeg (in the site folder) for the smoky cards.
+*/
+
+.genres-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 0;
+}
+
+.genres-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Smoky black genre cards (same as the home page) */
+.genre-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex: 0 1 340px;
+    padding: 1.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    background-color: #000;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7)),
+        url('Genre\ block\ background.jpeg');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    color: #f1f1f1;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+    animation: riseIn 0.7s ease both;
+}
+
+.genre-item:hover {
+    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.35);
+}
+
+.genre-item h3 {
+    margin: 0 0 0.75rem;
+    color: #d4af37;
+}
+
+.genre-item p {
+    margin: 0;
+    color: #e6e6e6;
+}
+
+.genre-desc {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.genre-details {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.genre-details strong {
+    color: #00ced1;
+}
+
+/* Cards appear one after another */
+.genre-item:nth-child(1) { animation-delay: 0.05s; }
+.genre-item:nth-child(2) { animation-delay: 0.12s; }
+.genre-item:nth-child(3) { animation-delay: 0.19s; }
+.genre-item:nth-child(4) { animation-delay: 0.26s; }
+.genre-item:nth-child(5) { animation-delay: 0.33s; }
+.genre-item:nth-child(6) { animation-delay: 0.40s; }
+.genre-item:nth-child(7) { animation-delay: 0.47s; }
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Prices, timetable and T&Cs download */
+.docs-card {
+    box-sizing: border-box;
+    max-width: 1000px;
+    margin: 2rem auto 0;
+    padding: 2rem;
+    text-align: center;
+}
+
+.docs-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    color: #d4af37;
+}
+
+.docs-card p {
+    margin: 0 auto 1.25rem;
+    max-width: 520px;
+    color: #cfcfcf;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .genre-item {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .genre-item {
+        animation: none;
+    }
+}
